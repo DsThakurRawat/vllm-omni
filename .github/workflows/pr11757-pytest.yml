@@ -19,7 +19,7 @@ jobs:
       - name: Install vllm 0.34.0 and vllm-omni (no GPU)
         run: |
           python -m pip install -q --upgrade pip
-          python -m pip install -q "vllm==0.34.0" pytest pytest-asyncio pytest-mock
+          python -m pip install -q "vllm==0.34.0" pytest pytest-asyncio pytest-mock pytest-xdist pytest-timeout
           python -m pip install -q -e . --no-deps
           python -m pip install -q -r requirements/common.txt || true
           python -c "import vllm; print('vllm', vllm.__version__)"
