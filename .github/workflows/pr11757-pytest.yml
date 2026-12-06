@@ -19,11 +19,11 @@ jobs:
       - name: Install vllm 0.34.0 and vllm-omni (no GPU)
         run: |
           python -m pip install -q --upgrade pip
-          python -m pip install -q "vllm==0.34.0" pytest
+          python -m pip install -q "vllm==0.34.0" pytest pytest-asyncio pytest-mock
           python -m pip install -q -e . --no-deps
           python -m pip install -q -r requirements/common.txt || true
           python -c "import vllm; print('vllm', vllm.__version__)"
       - name: Show revision
         run: git rev-parse HEAD && git log -3 --format='%h %s'
       - name: Focused pytest
-        run: python -m pytest tests/core/sched/test_omni_ar_scheduler_output_policy.py -v -p no:cacheprovider
+        run: set -o pipefail; python -m pytest tests/core/sched/test_omni_ar_scheduler_output_policy.py -v -p no:cacheprovider 2>&1 | tee pytest-out.txt
