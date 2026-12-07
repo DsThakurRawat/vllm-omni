@@ -840,7 +840,9 @@ the image\n<|vision_start|><|image_pad|><|vision_end|><|im_end|>\n<|im_start|>as
 
         self._current_timestep = None
         if output_type == "latent":
-            image = latents
+            # Return the packed denoised latents as-is; the per-batch decoded-image
+            # list below only exists in the VAE-decode branch.
+            images = latents
         else:
             latents = self._unpack_latents(latents, height, width, layers, self.vae_scale_factor)
             latents = latents.to(self.vae.dtype)
